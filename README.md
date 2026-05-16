@@ -1,30 +1,18 @@
-# Kapro Example: Flux Pull Mode
+# Deprecated: Kapro Flux Pull Example
 
-This example shows the recommended pull-mode integration:
+This repository is intentionally retired.
 
-```mermaid
-flowchart LR
-  Release[Kapro Release] --> Hub[Kapro hub]
-  Hub --> Version[Selected OCI bundle version]
-  Version --> Spoke[MemberCluster]
-  Spoke --> Flux[Flux OCIRepository + Kustomization]
-  Flux --> Workload[Workloads]
-```
+Kapro's current public examples are Argo-first and use `PromotionSource`,
+`BackendProfile`, and observe-first brownfield adoption. The old contents of
+this repository used a retired bundle API and were deleted so users do not copy
+stale manifests.
 
-In pull mode, spoke clusters run their own Flux controllers and pull the bundle
-selected by Kapro.
+Use these examples instead:
 
-## Apply
+- https://github.com/Kapro-dev/kapro-example-argo-pattern
+- https://github.com/Kapro-dev/kapro-example-hub-config
+- https://github.com/Kapro-dev/kapro-example-progressive-rollout
+- https://github.com/Kapro-dev/kapro-example-retail-fleet
 
-```bash
-kubectl apply -f clusters/
-kubectl apply -f bundles/
-kubectl apply -f pipelines/
-kubectl apply -f releases/
-```
-
-## Flux Objects
-
-The `flux/` directory shows the spoke-side objects Kapro expects Flux to manage.
-They are examples, not a replacement for installing Flux.
-
+Flux examples can come back later when Flux parity is implemented against the
+new backend-neutral architecture.
